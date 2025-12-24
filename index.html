@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>🎁 Secret Santa Reveal</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #fdfbfb, #ebedee);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+    }
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 16px;
+      width: 320px;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+    h1 {
+      margin-bottom: 20px;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      margin-bottom: 15px;
+      font-size: 16px;
+    }
+    button {
+      background: #d62828;
+      color: white;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      width: 100%;
+    }
+    button:hover {
+      background: #b91c1c;
+    }
+    .result {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+    .error {
+      color: #d62828;
+      margin-top: 15px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>🎅 Secret Santa</h1>
+    <p>Enter your name to see who you are gifting</p>
+
+    <input type="text" id="nameInput" placeholder="Enter your name" />
+    <button onclick="revealSanta()">Reveal 🎁</button>
+
+    <div class="result" id="result"></div>
+    <div class="error" id="error"></div>
+  </div>
+
+  <script>
+    const pairings = {
+      celestina: "amey",
+      amey: "prak",
+      prak: "mehek",
+      mehek: "shreedeep",
+      shreedeep: "sushreeta",
+      sushreeta: "mihir",
+      mihir: "kunal",
+      kunal: "arvan",
+      arvan: "chetan",
+      chetan: "pranav",
+      pranav: "joanne",
+      joanne: "arpit",
+      arpit: "celestina"
+    };
+
+    function revealSanta() {
+      const name = document.getElementById("nameInput").value.trim().toLowerCase();
+      const resultDiv = document.getElementById("result");
+      const errorDiv = document.getElementById("error");
+
+      resultDiv.innerHTML = "";
+      errorDiv.innerHTML = "";
+
+      if (!pairings[name]) {
+        errorDiv.innerHTML = "❌ Name not found. Please check spelling.";
+        return;
+      }
+
+      resultDiv.innerHTML = `🎁 You are Secret Santa for <br><span style="color:#d62828">${pairings[name]}</span>`;
+    }
+  </script>
+
+</body>
+</html>
